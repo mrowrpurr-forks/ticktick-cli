@@ -23,9 +23,8 @@ from ticktick_cli.api.base import BaseClient
 V2_BASE = "https://api.ticktick.com/api/v2"
 V1_BASE = "https://api.ticktick.com/api/v1"
 
-# Minimal headers that make V2 API work (from pyticktick)
-V2_USER_AGENT = "Mozilla/5.0 (rv:145.0) Firefox/145.0"
-V2_DEVICE_VERSION = 6430
+V2_USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/149.0.0.0 Safari/537.36"
+V2_DEVICE_VERSION = 8101
 
 _IMAGE_EXTENSIONS = {
     "avif", "bmp", "gif", "heic", "heif", "jpeg", "jpg", "png", "svg", "tif", "tiff", "webp",
@@ -129,9 +128,17 @@ class V2Client(BaseClient):
             "User-Agent": V2_USER_AGENT,
             "X-Device": json.dumps({
                 "platform": "web",
+                "os": "Windows 10",
+                "device": "Chrome 149.0.0.0",
+                "name": "",
                 "version": V2_DEVICE_VERSION,
                 "id": self._device_id,
+                "channel": "website",
+                "campaign": "",
+                "websocket": "",
             }),
+            "X-Requested-With": "XMLHttpRequest",
+            "X-CSRFToken": self._cookies.get("_csrf_token", ""),
         }
         if self._cookies:
             cookie_str = "; ".join(f"{k}={v}" for k, v in self._cookies.items())
